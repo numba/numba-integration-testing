@@ -2,19 +2,16 @@
 Numba Integration Testing
 =========================
 
+.. note::
+
+   This project is retired and no longer runs on any CI service. The
+   repository is kept for reference only.
+
 As part of the continuous quality assurance of the `Numba project
-<https://numba.pydata.org/>`_ we test the compatibility of Numba with the
+<https://numba.pydata.org/>`_ we tested the compatibility of Numba with the
 latests releases of specific dependents, i.e. libraries that make heavy use of
-Numba. The target Numba version to test with, will be the latest version of the
-git ``master`` branch where the test suite passed. Configurations for both
-`CircleCI <https://circleci.com/>`_  and `Travis CI <https://travis-ci.org/>`_
-are provided but currently (April 2020) only the CircleCI configuration is
-active.
-
-:CircleCI: |circleci|
-
-.. |circleci| image:: https://circleci.com/gh/numba/numba-integration-testing/tree/master.svg?style=svg
-    :target: https://circleci.com/gh/numba/numba-integration-testing/tree/master
+Numba. The target Numba version to test with was the latest version of the
+git ``master`` branch where the test suite passed.
 
 This setup uses `TexasBBQ <https://github.com/numba/texasbbq>`_ under the hood.
 
@@ -41,8 +38,7 @@ In order to add a new target, you need to:
 * Implement the logic for the target, by subclassing ``texasbbq.CondaTarget``
   or ``texasbbq.GitTarget`` in the file ``switchboard.py`` and overloading
   necessary methods.
-* Add an appropriate stanza in the CI configuration file
-  ``.circleci/config.yml``.
+* Add an appropriate stanza in your CI configuration.
 * Updating the ``README.rst`` to reflect the current list of projects being
   tested.
 * Submit a pull-request on Github.
